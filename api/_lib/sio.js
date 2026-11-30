@@ -78,12 +78,24 @@ function mapSioLead(lead, config) {
   };
   if (lead.selected_offer_id) meta.offer_id = lead.selected_offer_id;
 
+  const data = {
+    own_property: ownPropertyForLead(lead),
+    windows_num_windows: lead.window_count_numeric,
+    windows_project_type: projectTypeForLead(lead, config)
+  };
+  const timingValues = {
+    "As soon as possible": "Immediate",
+    "Within 30 days": "Within 1 Month",
+    "1-3 months": "More Than 1 Month",
+    "3-6 months": "More Than 1 Month",
+    "Researching options": "Timing is Flexible"
+  };
+  // Optional: preserve submissions from forms that do not ask about timing.
+  const timing = timingValues[lead.project_timing];
+  if (timing) data.windows_time_frame = timing;
+
   return {
-    data: {
-      own_property: ownPropertyForLead(lead),
-      windows_num_windows: lead.window_count_numeric,
-      windows_project_type: projectTypeForLead(lead, config)
-    },
+    data,
     meta,
     contact: {
       address: requiredString(lead.address1, "contact_address"),

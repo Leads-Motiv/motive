@@ -78,3 +78,14 @@ The tests do not contact TrustedForm, SIO, GoHighLevel, Redis, or any production
 - The unmasked certificate is stored in the Redis compliance-evidence record and sent to SIO only after successful Retain + Match.
 - SIO and GHL calls are attempted once. There is no automatic downstream retry.
 - Configure the GHL workflow behind `GHL_WEBHOOK_URL` to upsert by the supplied `lookup.phone` and `lookup.email` values.
+
+## Optional project timing
+
+The existing `project_timing` answer is mapped into `data.windows_time_frame`
+for SIO's Home Improvement - Windows vertical (1000657). Mappings:
+As soon as possible -> Immediate; Within 30 days -> Within 1 Month;
+1-3 months / 3-6 months -> More Than 1 Month; Researching options -> Timing is Flexible.
+Missing or unrecognized timing is omitted; acceptance and other payload fields
+are unchanged. The vertical field is an optional strict list on ping and post,
+with no default. No Oncore buyer campaign or material/price setting is created
+or changed by this work.

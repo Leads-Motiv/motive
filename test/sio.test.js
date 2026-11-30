@@ -56,7 +56,8 @@ test("SIO payload has the exact nested shape and omits unavailable optional fiel
     data: {
       own_property: true,
       windows_num_windows: 6,
-      windows_project_type: "Interested in replacement windows"
+      windows_project_type: "Interested in replacement windows",
+      windows_time_frame: "Within 1 Month"
     },
     meta: {
       landing_page_url: "https://staging.example.test/",
