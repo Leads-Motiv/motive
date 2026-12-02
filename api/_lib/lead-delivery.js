@@ -9,6 +9,32 @@ function logCapture(logger, event, detail = {}) {
   try { logger.log(JSON.stringify({ event, ...detail })); } catch { /* best effort */ }
 }
 
+function buildDeliveryRecord({ lead, sourceTag, sio, env, now = () => new Date() }) {
+  // These identify the server-selected SIO credential, never a buyer inferred from a tag.
+  const prefix = sio.page === "partner" ? "SI_CAPTURE_PARTNER_" : "SI_CAPTURE_";
+  const configuredId = String(env[`${prefix}VENDOR_CAMPAIGN_ID`] || "");
+  const campaignId = /^[1-9]\d*$/.test(configuredId) ? Number(configuredId) : null;
+  const uuid = String(env[`${prefix}CAMPAIGN_UUID`] || "");
+  return {
+    email_raw: lead.email,
+    phone_raw: lead.phone_primary,
+    sio_confirmation_id: sio.confirmation_id ?? null,
+    vendor_response_price: sio.price ?? null,
+    buyer_revenue: null,
+    vendor_cost: null,
+    sio_vendor_campaign_id: Number.isSafeInteger(campaignId) ? campaignId : null,
+    campaign_id: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(uuid) ? uuid : null,
+    source_tag: sourceTag,
+    delivered_at: now().toISOString(),
+    external_lead_id: lead.lead_id,
+    attribution_evidence: {
+      source: "lander_server_config",
+      credential_source: sio.credential_source || "unknown",
+      buyer_attribution: "unavailable_in_sio_response"
+    }
+  };
+}
+
 async function recordLeadDelivery({ lead, sourceTag, sio, env, fetchImpl, logger }) {
   try {
     const response = await fetchImpl(
@@ -21,15 +47,7 @@ async function recordLeadDelivery({ lead, sourceTag, sio, env, fetchImpl, logger
           "Content-Type": "application/json",
           Prefer: "return=minimal"
         },
-        body: JSON.stringify({
-          email_raw: lead.email,
-          phone_raw: lead.phone_primary,
-          sio_confirmation_id: sio.confirmation_id ?? null,
-          sale_price: sio.price ?? null,
-          source_tag: sourceTag,
-          delivered_at: new Date().toISOString(),
-          external_lead_id: lead.lead_id
-        }),
+        body: JSON.stringify(buildDeliveryRecord({ lead, sourceTag, sio, env })),
         redirect: "error",
         signal: AbortSignal.timeout(WRITE_TIMEOUT_MS)
       }
@@ -64,4 +82,4 @@ function scheduleLeadDeliveryRecord({
   }
 }
 
-module.exports = { scheduleLeadDeliveryRecord };
+module.exports = { scheduleLeadDeliveryRecord, buildDeliveryRecord };

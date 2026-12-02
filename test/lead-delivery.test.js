@@ -62,7 +62,10 @@ test("accepted SIO schedules capture without waiting and preserves SIO/GHL paylo
     assert.equal(payload.source_tag, "wm_champ_test");
     assert.equal(payload.email_raw, lead.email);
     assert.equal(payload.phone_raw, lead.phone_primary);
-    assert.equal(payload.sale_price, 70);
+    assert.equal(payload.vendor_response_price, 70);
+    assert.equal(Object.hasOwn(payload, "sale_price"), false);
+    assert.equal(payload.buyer_revenue, null);
+    assert.equal(payload.vendor_cost, null);
     assert.equal(payload.sio_confirmation_id, "test-confirmation");
     assert.equal(payload.external_lead_id, lead.lead_id);
     assert.ok(Number.isFinite(Date.parse(payload.delivered_at)));
