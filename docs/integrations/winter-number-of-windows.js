@@ -1,8 +1,7 @@
 // SIO WINTER_WINDOWS_01: Code-only mapping, required on post, omitted on ping.
 // Buyer field: number_of_windows. Input/default blank to avoid raw-value fallback.
-const n = Number(f.data?.windows_num_windows);
-if (!Number.isInteger(n) || n < 1) return "";
-if (n <= 2) return String(n);
-if (n <= 5) return "3-5";
-if (n <= 9) return "6-9";
-return "10+";
+const bucket = String(f.data?.windows_count_bucket || "").trim().toLowerCase();
+if (["1", "2", "3-5", "6-9", "10+"].includes(bucket)) return bucket;
+if (["10-14", "15-19", "20+", "whole home", "whole-home project"].includes(bucket)) return "10+";
+// Never interpret an old tab's ambiguous 6+ answer as 6-9.
+return "";

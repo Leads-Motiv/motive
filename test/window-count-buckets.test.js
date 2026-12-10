@@ -21,6 +21,7 @@ for(const [choice,n,bucket] of [['3-5',3,'3-5'],['6-9',6,'6+'],['10+',10,'6+']])
   const lead=normalizeLead(validLead({window_count:choice,window_count_numeric:999}),{leadId:'bucket-fixture',now:new Date('2026-12-10T00:00:00Z'),ip:'203.0.113.9',userAgent:'fixture'});
   const payload=mapSioLead(lead,FIXED_SIO);
   assert.equal(payload.data.windows_num_windows,n);
+  assert.equal(payload.data.windows_count_bucket,choice);
   assert.equal(winter(payload),choice);
   for(const campaign of birdDog){
    const mapping=campaign.mappings.find(m=>m.buyer_field==='taskName');
@@ -32,8 +33,19 @@ test('legacy open sessions still deliver their 6+ selection to BirdDog',()=>{
  const lead=normalizeLead(validLead({window_count:'6+'}),{leadId:'legacy',now:new Date(),ip:'203.0.113.9',userAgent:'fixture'});
  const payload=mapSioLead(lead,FIXED_SIO);
  assert.equal(payload.data.windows_num_windows,6);
+ assert.equal(payload.data.windows_count_bucket,'6+');
+ assert.equal(winter(payload),'');
  for(const campaign of birdDog) assert.equal(new Function('f',campaign.mappings[0].code)(payload),'Window Replacement: 6+ Windows');
 });
 test('Winter never invents a count for missing or malformed source',()=>{
- for(const n of [undefined,null,'','invalid',0,-1,2.5])assert.equal(winter({data:{windows_num_windows:n}}),'');
+ for(const bucket of [undefined,null,'','invalid','6+'])assert.equal(winter({data:{windows_count_bucket:bucket,windows_num_windows:6}}),'');
+});
+
+test('existing finer Partner answers still map to Winter 10+ and BirdDog 6+',()=>{
+ for(const choice of ['10-14','15-19','20+','Whole home']){
+  const lead=normalizeLead(validLead({window_count:choice,page_name:'partner'}),{leadId:'partner-fixture',now:new Date(),ip:'203.0.113.9',userAgent:'fixture'});
+  const payload=mapSioLead(lead,FIXED_SIO);
+  assert.equal(winter(payload),'10+');
+  for(const c of birdDog)assert.equal(new Function('f',c.mappings[0].code)(payload),'Window Replacement: 6+ Windows');
+ }
 });

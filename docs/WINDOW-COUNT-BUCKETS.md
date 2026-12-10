@@ -1,13 +1,11 @@
-# Champion window counts - review branch
+# Champion window counts
 
-10 December 2026. Based on production/main 5d8b2684077828370d83e316084d8b294d67688c in Leads-Motiv/motive (Vercel cwae-windows). Production HTML matched that commit before editing. No production deployment is authorised by this branch.
+10 December 2026. Release approved after real protected-preview desktop (1440x1000) and mobile (390x844) screenshots. Main form presents 3-5 / 6-9 / 10+, still two steps. All three choices selectable without horizontal overflow or script errors. Existing Partner form remains unchanged.
 
-Main form choices: 3-5, 6-9, 10+. Client representative numbers: 3, 6, 10. The existing server independently recomputes the number from the selected window_count; it does not trust the browser's numeric field. Existing Partner choices and server eligibility remain unchanged. Legacy 6+ submissions from open tabs remain accepted for BirdDog.
+The server independently normalizes window_count and keeps windows_num_windows as 3/6/10 for existing BirdDog campaigns 1005282 and 1005285. Their live-read mappings are unchanged: >=6 still becomes Window Replacement: 6+ Windows.
 
-BirdDog campaigns 1005282 and 1005285 were read live: both already map numeric counts >=6 to Window Replacement: 6+ Windows. Neither integration was changed. Credential-free taskName mapping fixtures record that read-back for regression testing.
+Optional SIO vertical field data.windows_count_bucket preserves the exact form answer. It is not required globally and does not change existing field requirements. WINTER_WINDOWS_01 (1005893) maps this exact answer to number_of_windows; Partner 10-14 / 15-19 / 20+ / Whole home also map to 10+. A Winter-only pre-auction allowlist admits unambiguous buckets and excludes missing/legacy 6+ answers. This prevents an old open tab being mispriced as 6-9 while preserving BirdDog delivery. Prices, caps, ZIPs, schedules and BirdDog mappings are unchanged.
 
-WINTER_WINDOWS_01 (1005893) now has a required post-only number_of_windows Code mapping. See integrations/winter-number-of-windows.js for its exact code; source and default inputs are blank, with the code reading data.windows_num_windows. All other 22 mappings are unchanged. Internal SIO transformation checks verified three post buckets and omission on ping, without buyer requests. Winter remains disabled.
+Release order: merge this branch, verify production, then activate Winter. The old main-form 6+ answer remains server-compatible for BirdDog. Query-only test mode, capture, guard logging, source tags and two-step layout are preserved.
 
-Do not enable Winter until this form change is deployed and older 6+ submissions are accounted for: their representative value 6 cannot distinguish 6-9 from 10+. No live sale or buyer acceptance is claimed by transformation-only tests.
-
-Verification: all 69 Node tests pass, including form-to-server-to-SIO count propagation, both recorded BirdDog transforms, Winter buckets, legacy compatibility, query-only test mode, source attribution and capture/rejection regressions. No real lead was submitted.
+Verification: all 70 Node tests passed; real SIO internal transformations verified each count and deliberately rejected legacy 6+ for Winter, without buyer requests. The screenshot HTML is byte-identical to this release. A production test and activation read-back follow the deployment. Exclusive auction routing does not imply both buyers receive a post from one submission.

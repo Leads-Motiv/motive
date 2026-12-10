@@ -81,6 +81,9 @@ function mapSioLead(lead, config) {
   const data = {
     own_property: ownPropertyForLead(lead),
     windows_num_windows: lead.window_count_numeric,
+    // Preserve the exact answer for buyers whose pricing distinguishes 6-9 / 10+.
+    // Existing BirdDog mappings keep using the numeric field unchanged.
+    windows_count_bucket: lead.window_count,
     windows_project_type: projectTypeForLead(lead, config)
   };
   const timingValues = {
