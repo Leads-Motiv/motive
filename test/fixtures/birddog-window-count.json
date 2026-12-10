@@ -1,0 +1,26 @@
+[
+  {
+    "campaignId": 1005282,
+    "mappings": [
+      {
+        "source": "data.windows_num_windows",
+        "buyer_field": "taskName",
+        "code": "const val = f.data.windows_num_windows;\n\nconst smallGroups = [3, 4, 5, '3', '4', '5', '3-5'];\nconst largeGroups = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, '6', '7', '8', '9', '6-9', '10-14', '15-19', '20+', 'whole home'];\n\nif (smallGroups.includes(val)) {\n    return 'Window Replacement: 3-5 Windows';\n} else if (largeGroups.includes(val) || (typeof val === 'number' && val >= 6)) {\n    return 'Window Replacement: 6+ Windows';\n} else {\n    throw new Error('Disqualifying lead: Invalid or missing window count.');\n}",
+        "default": "",
+        "cast": ""
+      }
+    ]
+  },
+  {
+    "campaignId": 1005285,
+    "mappings": [
+      {
+        "source": "data.windows_num_windows",
+        "buyer_field": "taskName",
+        "code": "const val = f.data.windows_num_windows;\n\nconst smallGroups = [3, 4, 5, '3', '4', '5', '3-5'];\nconst largeGroups = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, '6', '7', '8', '9', '6-9', '10-14', '15-19', '20+', 'whole home'];\n\nif (smallGroups.includes(val)) {\n    return 'Window Replacement: 3-5 Windows';\n} else if (largeGroups.includes(val) || (typeof val === 'number' && val >= 6)) {\n    return 'Window Replacement: 6+ Windows';\n} else {\n    throw new Error('Disqualifying lead: Invalid or missing window count.');\n}",
+        "default": "",
+        "cast": ""
+      }
+    ]
+  }
+]

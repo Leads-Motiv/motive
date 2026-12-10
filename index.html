@@ -5423,10 +5423,16 @@ inside this browser code. Those must remain in the secure server-side router.
               </div>
 
               <div class="wp-choice">
-                <input type="radio" id="wp-count-6-plus" name="window_count" value="6+" required>
+                <input type="radio" id="wp-count-6-9" name="window_count" value="6-9" required>
 
-                <label for="wp-count-6-plus">
-                  6 or more windows
+                <label for="wp-count-6-9">
+                  6 to 9 windows
+                </label>
+              </div>
+              <div class="wp-choice">
+                <input type="radio" id="wp-count-10-plus" name="window_count" value="10+" required>
+                <label for="wp-count-10-plus">
+                  10 or more windows
                 </label>
               </div>
             </div>
@@ -6138,12 +6144,12 @@ inside this browser code. Those must remain in the secure server-side router.
       };
 
       function getWindowCount(value) {
-        // Champion's posting spec has exactly two product buckets, so the
-        // form offers exactly two answers. The server recomputes this from
-        // window_count either way and does not trust the value sent here.
+        // Preserve the selected buyer-pricing bucket. The server independently
+        // recomputes the numeric value from window_count before posting.
         const values = {
           "3-5": 3,
-          "6+": 6
+          "6-9": 6,
+          "10+": 10
         };
 
         return values[value] || 0;
