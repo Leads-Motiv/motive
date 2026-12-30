@@ -1,5 +1,11 @@
 # Champion production releases
 
+## January 2027 Champion Windows coverage
+
+Authorized 31 December 2026 (PKT), ahead of the 1 January restart. data/champion_zip_coverage_normalized.csv now contains 9,226 distinct five-digit ZIPs from the Windows worksheet of Champion_Jan27_MarketList.xlsx (source SHA256 ab8961ac56023a49515e0445108d0eba69aa959c5f8a58bd5466c7ba36266fb3). Compared with the previous 9,225 unique set: 32 added, 31 removed, 9,194 retained. Both browser forms fetch this same CSV; server validation reads it. No form, consent, provider, pricing, caps, routing, credential or guard changes are in this release. The O&O root is a separate project and is untouched.
+
+Coverage regression checks include added ZIPs 43007/43040/43360 and removed ZIPs 31328/40806/42728. Main release is permitted only after confirming the complete prior production source matches the parent commit. Production end-to-end tests must retain ?test=1 so SIO receives /post_test and no real buyer is billed. SIO ZIP filters and authorized stream/vendor status changes are independently verified and documented in the Command Center docs/SYSTEM.md.
+
 ## Browser guard mode
 
 Both forms load `/browser-guard-policy.js`. The single setting is currently

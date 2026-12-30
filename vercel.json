@@ -138,7 +138,8 @@
   ],
   "git": {
     "deploymentEnabled": {
-      "fix/buyer-response-retention": false
+      "fix/buyer-response-retention": false,
+      "feature/champion-jan27-coverage": false
     }
   }
 }
