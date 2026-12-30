@@ -271,7 +271,7 @@ function createHandler(dependencies = {}) {
 
       rejectionStage = "sio";
       const [sio, ghl] = await Promise.all([
-        deliverSio(lead, config.sio, fetchImpl, { testMode }),
+        deliverSio(lead, config.sio, fetchImpl, { testMode, responseCapture: { env, logger, waitUntilImpl: dependencies.waitUntilImpl } }),
         deliverGhl(lead, config.ghl, fetchImpl)
       ]);
 

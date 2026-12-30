@@ -8,34 +8,119 @@
     }
   },
   "rewrites": [
-    { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
-    { "source": "/terms-of-use", "destination": "/terms-of-use.html" },
-    { "source": "/disclosures/marketing-partners", "destination": "/disclosures/marketing-partners.html" },
-    { "source": "/calls", "destination": "/calls.html" }
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy.html"
+    },
+    {
+      "source": "/terms-of-use",
+      "destination": "/terms-of-use.html"
+    },
+    {
+      "source": "/disclosures/marketing-partners",
+      "destination": "/disclosures/marketing-partners.html"
+    },
+    {
+      "source": "/calls",
+      "destination": "/calls.html"
+    }
   ],
   "redirects": [
-    { "source": "/calls.html", "destination": "/calls", "permanent": true },
-    { "source": "/privacy.html", "destination": "/privacy-policy", "permanent": true },
-    { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
-    { "source": "/privacy-policy.html", "destination": "/privacy-policy", "permanent": true },
-    { "source": "/Terms.html", "destination": "/terms-of-use", "permanent": true },
-    { "source": "/Terms", "destination": "/terms-of-use", "permanent": true },
-    { "source": "/terms-of-service", "destination": "/terms-of-use", "permanent": true },
-    { "source": "/terms-of-use.html", "destination": "/terms-of-use", "permanent": true },
-    { "source": "/disclosures/marketing-partners.html", "destination": "/disclosures/marketing-partners", "permanent": true },
-    { "source": "/affiliate-disclosure", "destination": "/disclosures/marketing-partners", "permanent": true },
-    { "source": "/Disclosure", "destination": "/disclosures/marketing-partners", "permanent": true },
-    { "source": "/Disclosure.html", "destination": "/disclosures/marketing-partners", "permanent": true },
-    { "source": "/our-partner-offers", "destination": "/Partner.html", "permanent": true },
-    { "source": "/Partner", "destination": "/Partner.html", "permanent": true },
-    { "source": "/thank-you", "destination": "/Thank.html", "permanent": true },
-    { "source": "/Thank", "destination": "/Thank.html", "permanent": true },
-    { "source": "/home-992457", "destination": "/", "permanent": true }
+    {
+      "source": "/calls.html",
+      "destination": "/calls",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/Terms.html",
+      "destination": "/terms-of-use",
+      "permanent": true
+    },
+    {
+      "source": "/Terms",
+      "destination": "/terms-of-use",
+      "permanent": true
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/terms-of-use",
+      "permanent": true
+    },
+    {
+      "source": "/terms-of-use.html",
+      "destination": "/terms-of-use",
+      "permanent": true
+    },
+    {
+      "source": "/disclosures/marketing-partners.html",
+      "destination": "/disclosures/marketing-partners",
+      "permanent": true
+    },
+    {
+      "source": "/affiliate-disclosure",
+      "destination": "/disclosures/marketing-partners",
+      "permanent": true
+    },
+    {
+      "source": "/Disclosure",
+      "destination": "/disclosures/marketing-partners",
+      "permanent": true
+    },
+    {
+      "source": "/Disclosure.html",
+      "destination": "/disclosures/marketing-partners",
+      "permanent": true
+    },
+    {
+      "source": "/our-partner-offers",
+      "destination": "/Partner.html",
+      "permanent": true
+    },
+    {
+      "source": "/Partner",
+      "destination": "/Partner.html",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you",
+      "destination": "/Thank.html",
+      "permanent": true
+    },
+    {
+      "source": "/Thank",
+      "destination": "/Thank.html",
+      "permanent": true
+    },
+    {
+      "source": "/home-992457",
+      "destination": "/",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/browser-guard-policy.js",
-      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     },
     {
       "source": "/api/(.*)",
@@ -50,5 +135,10 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "fix/buyer-response-retention": false
+    }
+  }
 }

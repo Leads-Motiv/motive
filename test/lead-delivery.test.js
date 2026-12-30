@@ -52,12 +52,12 @@ test("accepted SIO schedules capture without waiting and preserves SIO/GHL paylo
     await baseline.handler(request({ normalized_lead: lead }), previous);
     assert.equal(res.statusCode, 200);
     assert.deepEqual(JSON.parse(res.body), JSON.parse(previous.body));
-    assert.equal(active.background.length, 1);
+    assert.equal(active.background.length, 2);
     const providerRequests = x => x.calls.filter(c => !c.url.includes("warehouse.example.test"))
       .map(c => ({ url: c.url, method: c.options.method, headers: c.options.headers, body: c.options.body }));
     const a = providerRequests(active), b = providerRequests(baseline);
     assert.deepEqual(a, b);
-    const post = active.calls.find(c => c.url.includes("warehouse.example.test"));
+    const post = active.calls.find(c => c.url.includes("/fact_lead_delivery"));
     const payload = JSON.parse(post.options.body);
     assert.equal(payload.source_tag, "wm_champ_test");
     assert.equal(payload.email_raw, lead.email);
@@ -125,8 +125,9 @@ test("rejected SIO, preview and cached replays do not record another delivery", 
     const x = setup(options), res = responseRecorder();
     await x.handler(request({ normalized_lead: validLead({ lead_id: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee" }) }), res);
     assert.equal(res.statusCode, 200);
-    assert.equal(x.background.length, 0);
-    assert.equal(x.calls.some(c => c.url.includes("warehouse.example.test")), false);
+    await Promise.all(x.background);
+    assert.equal(x.calls.some(c => c.url.includes("/fact_lead_delivery")), false);
+    assert.equal(x.calls.filter(c => c.url.includes("/buyer_delivery_response")).length, options.idempotency ? 0 : 1);
   }
 });
 
@@ -134,6 +135,6 @@ test("missing attribution uses exactly SIO's configured fallback", async () => {
   const x = setup(), res = responseRecorder();
   await x.handler(request({ normalized_lead: validLead() }), res);
   await Promise.all(x.background);
-  const payload = host => JSON.parse(x.calls.find(c => c.url.includes(host)).options.body);
+  const payload = host => JSON.parse(x.calls.find(c => c.url.includes(host === "warehouse.example.test" ? "/fact_lead_delivery" : host)).options.body);
   assert.equal(payload("warehouse.example.test").source_tag, payload("exchange.standardinformation.test").meta.source_id);
 });
